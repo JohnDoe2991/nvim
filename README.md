@@ -12,6 +12,14 @@ Or execute this command to do everything automatically (not supported on all pla
 bash <(curl -sL https://raw.githubusercontent.com/JohnDoe2991/nvim/master/setup_nvim.sh)
 ```
 
+### Bundled tools
+
+`setup_nvim.sh` runs `scripts/install-tools.sh` before the system-wide Neovim install. To install or verify just the tools in an existing checkout, run `bash scripts/install-tools.sh`. It installs the pinned `mmdr` release into the git-ignored `tools/` directory on Linux x86_64 or ARM64 (glibc), without sudo. It checks the installed binary's SHA-256 first; if a download is needed, it verifies both the archive and extracted binary before replacing anything.
+
+`md-render.nvim` is pinned to commit `6ac73bad53b84395a706512fbdf88b3c38b05339` and loads on `:MdRender`. Use `:MdRender split` for a side-by-side preview. The Mermaid adapter uses only `stdpath('config') .. '/tools/mmdr'`, with no `mmdc` or `npx` fallback. Preview and zoom use the same native-resolution PNG. Terminal heading scaling is disabled.
+
+Only preview trusted Markdown. The plugin can still fetch remote media automatically, and its media path handling is not safe for untrusted input.
+
 ## Shell / Terminal
 
 Neovim selects the first available shell from this priority list:
@@ -220,4 +228,13 @@ Generiert Doku String, z.B. Doxygen
 https://github.com/bkad/CamelCaseMotion
 
 Erlaubt Motions und Selections mit CamelCase
+
+## Mermaid-Test
+
+```mermaid
+flowchart TD
+    A[Markdown öffnen] --> B{Diagramm sichtbar?}
+    B -->|Ja| C[Test bestanden]
+    B -->|Nein| D[Renderer prüfen]
+```
 

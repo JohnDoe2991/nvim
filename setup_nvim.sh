@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 
 # Check for required tools
 for tool in git curl tar; do
@@ -24,8 +25,11 @@ else
     echo "Directory ~/.config/nvim already exists. Skipping clone."
 fi
 
+# Install pinned tools as the current user, before any sudo step.
+bash "$HOME/.config/nvim/scripts/install-tools.sh"
+
 # Download the Neovim tarball
-curl -sL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz > nvim-linux-x86_64.tar.gz
+curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz > nvim-linux-x86_64.tar.gz
 
 # Determine whether we need sudo
 SUDO=''
